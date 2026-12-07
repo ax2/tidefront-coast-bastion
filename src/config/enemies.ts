@@ -158,7 +158,7 @@ export const ENEMIES: Record<EnemyId, EnemyDef> = {
   boss_ray: {
     id: 'boss_ray',
     name: '机械鳐鱼',
-    hp: 6200,
+    hp: 5200,
     speed: 1.95,
     armor: 5,
     shield: 700,
