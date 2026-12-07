@@ -1313,6 +1313,8 @@ export class Battle {
       if (e.bossState === 'emp') return 0.4;
     }
     if (e.type === 'boss_ray' && e.bossState === 'dive') return 2.0;
+    // 召唤护盾无人机时悬停，给玩家一个集中输出的窗口
+    if (e.type === 'boss_ray' && e.bossState === 'summon') return 0.25;
     if (e.type === 'boss_hermit' && e.bossState === 'shell') return 0.35;
     return 1;
   }
