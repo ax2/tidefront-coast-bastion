@@ -13,7 +13,8 @@
     "test:campaign": "node tools/playtest4.mjs",
     "demo": "node tools/demo.mjs",
     "verify": "node tools/verify.mjs",
-    "shots": "node tools/docs-shots.mjs"
+    "shots": "node tools/docs-shots.mjs",
+    "synergy": "node tools/synergy.mjs"
   },
   "keywords": [],
   "author": "ax2",
