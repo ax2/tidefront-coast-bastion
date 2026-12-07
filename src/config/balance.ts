@@ -19,7 +19,7 @@ export const DIFFICULTY: Record<Difficulty, DifficultyDef> = {
     name: '普通',
     desc: '标准强度。无需永久强化也能通过合理布阵通关。',
     startSupply: 340,
-    baseHp: 40,
+    baseHp: 50,
     hpMult: 1.0,
     speedMult: 1.0,
     bountyMult: 1.0,

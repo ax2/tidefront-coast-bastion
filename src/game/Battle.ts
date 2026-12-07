@@ -1127,18 +1127,20 @@ export class Battle {
     let bestScore = -Infinity;
     for (const e of this.enemies) {
       if (!this.validTarget(t, e)) continue;
-      // 不同航线的 dist 绝对值不可比（空中航线比地面短得多），统一换成“距离基地的剩余比例”
-      const remaining = 1 - e.dist / Math.max(1, e.path.length);
+      // 不同航线的 dist 绝对值不可比（空中航线比地面短得多），统一换成“推进进度”：
+      // progress 0 = 刚出生，1 = 已经贴到基地。
+      const progress = e.dist / Math.max(1, e.path.length);
       let score = 0;
       // Boss 默认享有锁定权重：否则杂兵会一直“抢仇恨”，Boss 战毫无压力。
       // 权重只在“最近基地/最后方”两种默认优先级上生效，玩家显式选择其他优先级时尊重其意图。
       const bossBias = e.def.boss && (t.priority === 'first' || t.priority === 'last') ? 0.55 : 0;
       switch (t.priority) {
         case 'first':
-          score = remaining + bossBias;
+          // 最靠近基地 = 推进进度最大
+          score = progress + bossBias;
           break;
         case 'last':
-          score = -remaining + bossBias;
+          score = -progress + bossBias;
           break;
         case 'strong':
           score = e.hp + e.shield;
@@ -1147,10 +1149,10 @@ export class Battle {
           score = e.speed * (e.slowUntil > this.time ? 1 - e.slowFactor : 1);
           break;
         case 'air':
-          score = (e.flying ? 10000 : 0) + remaining;
+          score = (e.flying ? 10000 : 0) + progress;
           break;
         case 'shield':
-          score = (e.shield > 0 ? 10000 : 0) + remaining;
+          score = (e.shield > 0 ? 10000 : 0) + progress;
           break;
       }
       if (score > bestScore) {
@@ -2078,6 +2080,16 @@ export class Battle {
     e.model.group.position.copy(e.pos);
     e.spawnT = 1;
     return e;
+  }
+
+  /** 测试辅助：按当前优先级选一次目标。 */
+  pickTargetForTest(t: Tower): Enemy | null {
+    return this.pickTarget(t);
+  }
+
+  /** 测试辅助：当前地面进攻路线。 */
+  currentGroundRoute(): RouteId {
+    return GROUND_ROUTE[this.tide];
   }
 
   towerSummary(): { type: TowerId; count: number }[] {

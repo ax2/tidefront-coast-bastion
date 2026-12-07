@@ -169,6 +169,9 @@ export const TOWERS: Record<TowerId, TowerDef> = {
       chainFalloff: 0.82,
       shieldMult: 2.2,
       projSpeed: 200,
+      // 破盾后留下短暂的易伤窗口（协同的基础，A 分支会进一步强化）
+      vulnerable: 0.15,
+      vulnerableDuration: 3,
     },
     upgradeCosts: [65, 100, 175, 265],
     branches: {
