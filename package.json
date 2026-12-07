@@ -1,0 +1,34 @@
+{
+  "name": "tidefront-coast-bastion",
+  "version": "1.0.0",
+  "description": "潮汐前线：海岸堡垒 — 3D 沙滩塔防（WorkBuddy × Hy4-flash）",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5183",
+    "typecheck": "tsc --noEmit",
+    "build:single": "vite build --config vite.single.config.ts",
+    "package:win": "node tools/package-win.mjs",
+    "test:campaign": "node tools/playtest4.mjs",
+    "demo": "node tools/demo.mjs",
+    "verify": "node tools/verify.mjs",
+    "shots": "node tools/docs-shots.mjs"
+  },
+  "keywords": [],
+  "author": "ax2",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@types/three": "^0.180.0",
+    "playwright": "^1.49.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "type": "module"
+}

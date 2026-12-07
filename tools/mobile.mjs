@@ -1,0 +1,21 @@
+import { chromium, devices } from 'playwright';
+const browser = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
+const page = await ctx.newPage();
+page.on('pageerror', e => console.log('[err]', e.message));
+await page.addInitScript(() => { localStorage.setItem('tidefront.save.v1', JSON.stringify({version:3,research:{},researchPoints:0,stats:{bestWave:0,endlessBest:0,clears:0,hardClears:0,totalKills:0,totalRuns:0},settings:{master:0.85,music:0.4,sfx:0.9,quality:'medium',damageNumbers:true,screenShake:true,fxIntensity:1},campaign:null,unlockedEndless:false,seenTutorial:true,playerName:'指挥官'})); });
+await page.goto('http://127.0.0.1:5183/', { waitUntil: 'load' });
+await page.waitForTimeout(2600);
+await page.screenshot({ path: 'shots/60-mobile-menu.png' });
+await page.tap('#btn-campaign');
+await page.waitForTimeout(1500);
+await page.screenshot({ path: 'shots/61-mobile-prep.png' });
+// build via touch
+const p = await page.evaluate(() => window.__tidefront.slotScreenPos(12));
+await page.tap('.build-card[data-tower="gatling"]');
+await page.waitForTimeout(150);
+await page.touchscreen.tap(p.x, p.y);
+await page.waitForTimeout(400);
+await page.screenshot({ path: 'shots/62-mobile-built.png' });
+console.log(JSON.stringify(await page.evaluate(() => window.__tidefront.debugState())));
+await browser.close();

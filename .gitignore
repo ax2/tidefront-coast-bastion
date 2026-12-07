@@ -1,0 +1,17 @@
+# 依赖
+node_modules/
+# 构建产物
+dist/
+dist-single/
+release/
+# 测试产物
+shots/
+tools/_orig_prompt.txt
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+# 演示视频作为 Release 资产发布，不进 git 历史
+docs/demo.mp4
