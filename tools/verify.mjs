@@ -55,7 +55,7 @@ const res = await page.evaluate(() => {
   return { visible: el ? !el.classList.contains('hidden') : false, title: (document.querySelector('#result-title') || {}).textContent.trim() };
 });
 check('失败结算界面出现', res.visible && res.title.length > 0, res.title);
-await page.screenshot({ path: 'docs/screenshots/defeat.png' });
+await page.screenshot({ path: 'docs/screenshots/defeat.jpg', type: 'jpeg', quality: 88 });
 
 await page.click('#result-actions button >> nth=0');
 await wait(1600);
@@ -121,7 +121,7 @@ await page.click('.res-node[data-node="eco_supply"]');
 await wait(800);
 const after = await page.evaluate(() => ({ rp: window.__tidefront.save.researchPoints, lv: window.__tidefront.save.research.eco_supply || 0 }));
 check('研究节点可购买并扣研究点', after.lv === before.lv + 1 && after.rp < before.rp, `lv ${before.lv}->${after.lv}, rp ${before.rp}->${after.rp}`);
-await page.screenshot({ path: 'docs/screenshots/research.png' });
+await page.screenshot({ path: 'docs/screenshots/research.jpg', type: 'jpeg', quality: 88 });
 await page.click('#btn-research-close');
 await wait(600);
 await page.click('#btn-campaign');

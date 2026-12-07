@@ -19,11 +19,11 @@ const wait = (ms) => page.waitForTimeout(ms);
 const slot = (id) => page.evaluate((i) => window.__tidefront.slotScreenPos(i), id);
 
 await wait(3000);
-await page.screenshot({ path: 'docs/screenshots/menu.png' });
+await page.screenshot({ path: 'docs/screenshots/menu.jpg', type: 'jpeg', quality: 88 });
 
 await page.click('#btn-campaign');
 await wait(1500);
-await page.screenshot({ path: 'docs/screenshots/prep.png' });
+await page.screenshot({ path: 'docs/screenshots/prep.jpg', type: 'jpeg', quality: 88 });
 
 // 建一排塔
 await page.evaluate(() => {
@@ -42,7 +42,7 @@ await wait(900);
 const p = await slot(0);
 await page.mouse.click(p.x, p.y);
 await wait(1400);
-await page.screenshot({ path: 'docs/screenshots/tower-panel.png' });
+await page.screenshot({ path: 'docs/screenshots/tower-panel.jpg', type: 'jpeg', quality: 88 });
 await page.click('#tp-close');
 await wait(500);
 
@@ -57,12 +57,12 @@ await page.evaluate(() => {
   for (let i = 0; i < 16; i++) b.debugSpawn(ids[i % ids.length], 62 + i * 4);
 });
 await wait(700);
-await page.screenshot({ path: 'docs/screenshots/combat.png' });
+await page.screenshot({ path: 'docs/screenshots/combat.jpg', type: 'jpeg', quality: 88 });
 
 // 战术强化
 await page.evaluate(() => window.__tidefront.debugOfferPerk());
 await wait(1800);
-await page.screenshot({ path: 'docs/screenshots/perk.png' });
+await page.screenshot({ path: 'docs/screenshots/perk.jpg', type: 'jpeg', quality: 88 });
 const card = await page.$('.perk-card');
 if (card) { await card.click(); await wait(800); }
 
@@ -71,7 +71,7 @@ await page.evaluate(() => window.__tidefront.debugSetWave(20, 3000));
 await wait(1200);
 await page.click('#btn-start-wave');
 await wait(6000);
-await page.screenshot({ path: 'docs/screenshots/boss.png' });
+await page.screenshot({ path: 'docs/screenshots/boss.jpg', type: 'jpeg', quality: 88 });
 
 // 研究树（回菜单）
 await page.evaluate(() => window.__tidefront.debugState());
@@ -81,14 +81,14 @@ await page.click('#btn-quit');
 await wait(1400);
 await page.click('#btn-research');
 await wait(1000);
-await page.screenshot({ path: 'docs/screenshots/research.png' });
+await page.screenshot({ path: 'docs/screenshots/research.jpg', type: 'jpeg', quality: 88 });
 await page.click('#btn-research-close');
 await wait(600);
 
 // 设置
 await page.click('#btn-settings');
 await wait(800);
-await page.screenshot({ path: 'docs/screenshots/settings.png' });
+await page.screenshot({ path: 'docs/screenshots/settings.jpg', type: 'jpeg', quality: 88 });
 await page.click('#btn-settings-close');
 await wait(500);
 
