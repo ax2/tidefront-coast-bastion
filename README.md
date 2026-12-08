@@ -16,7 +16,8 @@
 或直接双击文件夹里的 `index.html`。
 游戏是单文件构建（730 KB，代码与样式全部内联），无需安装、无需联网、离线可玩。
 
-演示视频也在 Release 里：`tidefront-demo.mp4`（1 分钟，1280×720）。
+演示视频也在 Release 里：`tidefront-demo.mp4`（58 秒，1280×720，带中文旁白）。
+> Playwright 录制只能捕获画面，无法录进浏览器里的 WebAudio；旁白由 `tools/narrate.py` 后期按操作时间轴合成。
 
 ### 方式 B：源码开发模式
 
@@ -236,7 +237,8 @@ src/
 tools/         Playwright 自动化验收脚本
   verify.mjs      失败/存档/设置/研究/无尽/音频 共 12 项断言
   playtest4.mjs   机器人打完整 20 波战役
-  demo.mjs        录制 1 分钟演示视频
+  demo.mjs        录制 1 分钟演示视频（画面）
+  narrate.py      生成中文旁白并按时间轴合成到视频（需 pip install edge-tts）
   docs-shots.mjs  生成 README 截图
   package-win.mjs 打 Windows 便携包
 ```
